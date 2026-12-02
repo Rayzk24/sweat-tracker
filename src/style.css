@@ -249,3 +249,113 @@ button:disabled { opacity: .6; cursor: wait; }
 .access-form { display: grid; gap: 14px; }
 .access-form p { margin: 0; }
 .access-form button { margin-top: 3px; min-height: 47px; }
+
+/* Le vestiaire : charbon doux, lumière sauge et photos au premier plan. */
+:root {
+  --bg: #141816;
+  --surface: #1e2420;
+  --elevated: #29312a;
+  --line: #333d35;
+  --soft: #bdc8be;
+  --quiet: #a7b3a9;
+  --accent: #c0d8bd;
+  --accent-bg: #2b3b30;
+}
+
+body { background: var(--bg); }
+.app { width: min(100%, 990px); }
+.masthead { padding: 0 2px; margin-bottom: 15px; }
+.brand { font-size: 11px; letter-spacing: .13em; }
+.brand-mark { width: 35px; height: 35px; border-radius: 11px; border-color: #3a473b; }
+.top-date { font-size: .73rem; font-weight: 580; }
+.wardrobe-hero {
+  isolation: isolate;
+  position: relative;
+  padding: clamp(15px, 4vw, 29px);
+  border: 1px solid #425246;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 98% 0%, #384e40 0%, transparent 63%),
+    linear-gradient(132deg, #242e28, #1d2721);
+  box-shadow: inset 0 1px rgb(240 255 239 / .045);
+}
+.home-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.hero-eyebrow { color: #b7cdb5; font-size: 10px; font-weight: 740; text-transform: uppercase; letter-spacing: .19em; }
+.home-title h1 { margin-top: 5px; font-size: clamp(2.15rem, 7vw + .5rem, 4.1rem); }
+.home-title p { margin-top: 6px; font-size: clamp(.8rem, 2.9vw + .1rem, .96rem); max-width: 34ch; }
+.new-garment {
+  width: auto;
+  min-height: 44px;
+  height: auto;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  margin-top: 0;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: var(--accent);
+  color: #18271d;
+  font-size: 12px;
+  font-weight: 730;
+}
+.new-garment:hover, .new-garment:focus-visible { background: #d3e6cf; }
+.today-strip, .today-strip.has-wear { margin: 0; border-radius: 14px; padding: 5px 7px; background: #171f1a; border-color: #3b4c3f; }
+.today-strip.has-wear { background: #1c2a20; border-color: #5a725e; }
+.today-icon { background: #28372c; color: #bfd0be; }
+.today-text span { color: #a8b8aa; }
+.collection-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 21px 2px 10px; }
+.collection-heading h2 { font-size: 19px; font-weight: 700; letter-spacing: -.035em; }
+.collection-heading > span { color: var(--quiet); font-size: 12px; font-weight: 600; }
+.wardrobe { gap: clamp(9px, 2vw, 18px); }
+.garment-card { border-radius: 19px; border-color: #374139; box-shadow: 0 4px 14px #0002; }
+.garment-card.is-selected { border-color: #83a389; background: #26372b; }
+.wear-card .product, .detail-product {
+  overflow: hidden;
+  background-image: radial-gradient(ellipse at 50% 27%, rgb(232 237 217 / .12), transparent 76%),
+    linear-gradient(165deg, transparent, rgb(3 9 5 / .24));
+  box-shadow: inset 0 1px rgb(255 255 255 / .045);
+}
+.wear-card .product img { padding: 3px 6px 6px; filter: drop-shadow(0 6px 6px #0005); }
+.card-name { padding-top: 10px; }
+.card-info { min-height: 61px; padding-top: 6px; padding-bottom: 10px; }
+.card-count { font-weight: 720; color: #e4ebe2; }
+.card-details { border-radius: 12px; }
+.wear-progress { height: 4px; background: #404b42; }
+.wear-progress > span { background: #a9c5a9; }
+.wear-progress.is-full > span { background: #dfc095; }
+.card-status.soon { color: #d6d5aa; }
+.card-status.wash { color: #f0cfa5; }
+.card-status.soon::before, .card-status.wash::before { content: ''; width: 5px; height: 5px; flex: 0 0 5px; background: currentColor; border-radius: 50%; }
+.nav { background: #171e19; border-color: #364039; }
+.nav-link[aria-current] { color: #dae9d7; }
+.nav-link[aria-current] .nav-icon { background: #354b3b; }
+.nav-link span { font-size: 11px; }
+.subpage-title { padding: 19px 21px; border: 1px solid #3c4b40; border-radius: 23px; background: linear-gradient(140deg, #28382f, #1d2721); }
+.list-panel, .empty { border-radius: 20px; }
+.sheet, .access-card { background: #202a23; }
+.sheet::backdrop { background: #080e0bc4; }
+.access-page { background: radial-gradient(ellipse at 50% 0%, #263a2e, #141816 58%); }
+.access-card { border-radius: 24px; box-shadow: 0 14px 45px #0003; }
+
+@media (min-width: 620px) {
+  .masthead { margin-bottom: 20px; }
+  .wardrobe-hero { border-radius: 30px; }
+  .home-title { margin-bottom: 23px; }
+  .new-garment { padding-inline: 16px; }
+  .collection-heading { margin-top: 26px; }
+  .nav { width: min(424px, calc(100% - 32px)); inset: auto 0 max(12px, env(safe-area-inset-bottom, 0px)); margin-inline: auto; min-height: 0; padding: 3px 5px; border: 1px solid #3b483e; border-radius: 21px; box-shadow: 0 8px 32px #0007; }
+  .app { padding-bottom: calc(var(--nav-height) + 35px + env(safe-area-inset-bottom, 0px)); }
+  .toast-region { bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 345px) {
+  .new-garment { padding-inline: 9px; }
+  .add-secondary { padding-inline: 7px; }
+  .wardrobe-hero { padding-inline: 12px; }
+}

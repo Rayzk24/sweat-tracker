@@ -24,22 +24,29 @@ export function Home({ state, today, onWear, onDetails, onAdd, onNew }: {
         <span className="brand"><span className="brand-mark"><img src="/icon.svg" alt="" /></span>Sweat Tracker</span>
         <time dateTime={today} className="top-date">{capitalise(formatDay(today, 'full'))}</time>
       </div>
-      <header className="page-title">
-        <div>
-          <h1>Mes sweats</h1>
-          <p>Touche le sweat que tu as porté aujourd’hui.</p>
+      <section className="wardrobe-hero" aria-labelledby="wardrobe-title">
+        <header className="page-title home-title">
+          <div>
+            <span className="hero-eyebrow">Mon vestiaire</span>
+            <h1 id="wardrobe-title">Mes sweats</h1>
+            <p>Touche un sweat pour enregistrer son port.</p>
+          </div>
+          <button className="new-garment icon-button" type="button" aria-label="Ajouter un vêtement" onClick={onNew}>
+            <Plus size={21} strokeWidth={2} /><span>Ajouter</span>
+          </button>
+        </header>
+        <div className={`today-strip ${worn.length ? 'has-wear' : ''}`}>
+          <span className="today-icon" aria-hidden="true">{worn.length ? <Check size={18} /> : <CalendarDays size={17} />}</span>
+          <div className="today-text">
+            <span>Aujourd’hui</span>
+            <strong>{worn.length ? names : 'Aucun port enregistré'}</strong>
+          </div>
+          {worn.length > 0 && active.some(({ id }) => !worn.some((event) => event.garment === id)) && <button className="add-secondary icon-button" type="button" aria-label="Ajouter un autre port aujourd’hui" onClick={onAdd}><Plus size={16} aria-hidden="true" /><span>Autre port</span></button>}
         </div>
-        <button className="new-garment icon-button" type="button" aria-label="Ajouter un vêtement" onClick={onNew}>
-          <Plus size={23} strokeWidth={1.7} />
-        </button>
-      </header>
-      <div className={`today-strip ${worn.length ? 'has-wear' : ''}`}>
-        <span className="today-icon" aria-hidden="true">{worn.length ? <Check size={18} /> : <CalendarDays size={17} />}</span>
-        <div className="today-text">
-          <span>Aujourd’hui</span>
-          <strong>{worn.length ? names : 'Aucun port enregistré'}</strong>
-        </div>
-        {worn.length > 0 && active.some(({ id }) => !worn.some((event) => event.garment === id)) && <button className="add-secondary icon-button" type="button" aria-label="Ajouter un autre port aujourd’hui" onClick={onAdd}><Plus size={16} aria-hidden="true" /><span>Autre port</span></button>}
+      </section>
+      <div className="collection-heading">
+        <h2>Collection</h2>
+        <span>{active.length} {active.length === 1 ? 'sweat' : 'sweats'}</span>
       </div>
       <section className="wardrobe" aria-label="Garde-robe active">
         {active.map((garment) => (
